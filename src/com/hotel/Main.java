@@ -1,32 +1,27 @@
 package com.hotel;
 
-import com.hotel.model.Reservation;
-import com.hotel.service.*;
+import com.hotel.model.AddOnService;
+import com.hotel.service.AddOnServiceManager;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("Room Allocation Processing");
+        System.out.println("Add-On Service Selection");
 
-        // Inventory
-        RoomInventory inventory = new RoomInventory();
+        // Example reservation ID (from UC6)
+        String reservationId = "Single-1";
 
-        // Queue
-        BookingRequestQueue queue = new BookingRequestQueue();
+        AddOnServiceManager manager = new AddOnServiceManager();
 
-        // Add requests
-        queue.addRequest(new Reservation("Abhi", "Single"));
-        queue.addRequest(new Reservation("Subha", "Single"));
-        queue.addRequest(new Reservation("Vanmathi", "Suite"));
+        // Add services
+        manager.addService(reservationId, new AddOnService("Breakfast", 500));
+        manager.addService(reservationId, new AddOnService("Spa", 1000));
 
-        // Allocation service
-        RoomAllocationService allocationService = new RoomAllocationService();
+        // Calculate total
+        double totalCost = manager.calculateTotalServiceCost(reservationId);
 
-        // Process FIFO
-        while (queue.hasPendingRequests()) {
-            Reservation r = queue.getNextRequest();
-            allocationService.allocateRoom(r, inventory);
-        }
+        System.out.println("Reservation ID: " + reservationId);
+        System.out.println("Total Add-On Cost: " + totalCost);
     }
 }
